@@ -43,7 +43,7 @@ def load_example(text: str) -> None:
 
 example_cols = st.columns(4)
 for column, (label, text) in zip(example_cols, EXAMPLES.items()):
-    column.button(label, on_click=load_example, args=(text,), use_container_width=True)
+    column.button(label, on_click=load_example, args=(text,), width="stretch")
 
 st.text_area("Statement", key="statement", height=150)
 analyze_clicked = st.button("Analyze", type="primary")
@@ -84,7 +84,7 @@ if analyze_clicked:
                 horizontal=True,
             )
             st.caption("Longer bars are closer. The numbers below are the model's raw scores.")
-            st.dataframe(ranking, hide_index=True, use_container_width=True)
+            st.dataframe(ranking, hide_index=True, width="stretch")
 
         with st.expander("Cleaned text used by the SVM"):
             st.write(result["cleaned"] or "(no words left after cleaning)")
