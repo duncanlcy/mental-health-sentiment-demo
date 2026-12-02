@@ -8,10 +8,10 @@ The dataset is [Sentiment Analysis for Mental Health](https://www.kaggle.com/dat
 
 ```bash
 pip install -r requirements.txt
-python app.py
+streamlit run app.py
 ```
 
-Open http://127.0.0.1:8765, type a statement, and press Analyze. The page shows two different readings:
+Streamlit opens a local page. Type a statement and press Analyze. The page shows two different readings:
 
 - **VADER** scores the original wording as Positive, Neutral, or Negative. It needs no training. Compound scores of at least 0.05 are Positive, and scores of −0.05 or below are Negative.
 - **Linear SVM** predicts which of the seven dataset labels the cleaned text is closest to. Cleaning lowercases the text, removes punctuation and English stop words, and lemmatizes the remaining words. Those words become TF-IDF features (up to 25,000 unigrams and bigrams).
